@@ -1,0 +1,189 @@
+[
+  {
+    "source_id": "zhouyi-jing-zhuan",
+    "title": "《周易》经传",
+    "author": "周易经传传统文本",
+    "category": "易学原典",
+    "role": "八卦象义、六爻结构、卦序与卦变的原典参照",
+    "edition": "中国哲学书电子化计划页面，含经传与相关影印底本入口",
+    "url": "https://ctext.org/book-of-changes/zhs",
+    "status": "reference-only",
+    "rights_note": "仅保存书目与链接；规则只保存经人工整理的结构化摘要。"
+  },
+  {
+    "source_id": "meihua-yishu",
+    "title": "《梅花易数》",
+    "author": "传统署名邵雍，成书与传承问题待考",
+    "category": "象数术数",
+    "role": "先天数起卦、体用互变、体用生克、衰旺与应期方法参照",
+    "edition": "维基文库古籍转录；需与授权影印本逐条校勘",
+    "url": "https://zh.wikisource.org/zh-hans/梅花易數",
+    "status": "needs-edition-review",
+    "rights_note": "不将网络转录文本直接视为唯一底本；执行规则必须绑定版本与校勘状态。"
+  },
+  {
+    "source_id": "huangji-jingshi",
+    "title": "《皇极经世》",
+    "author": "邵雍",
+    "category": "象数易学",
+    "role": "河洛象数、先天易数与时间数理的历史参照，不直接替代梅花易数规则",
+    "edition": "中国哲学书电子化计划，标注《正统道藏》本与其他版本入口",
+    "url": "https://ctext.org/wiki.pl?if=gb&remap=gb&res=809496",
+    "status": "reference-only",
+    "rights_note": "只作为方法史与数理背景资料，避免把不同体系混合成单一算法。"
+  },
+  {
+    "source_id": "zhouyi-shuo-gua",
+    "title": "《说卦传》",
+    "author": "《周易》十翼传统文本",
+    "category": "易学原典",
+    "role": "八卦方位、卦德、卦象、人物与身体取象",
+    "edition": "《周易》经传页面及相关古籍版本",
+    "url": "https://ctext.org/book-of-changes/zhs",
+    "status": "reference-only",
+    "rights_note": "只抽取可审计的卦象字段，不复制整篇文本。"
+  },
+  {
+    "source_id": "yuanhaiziping",
+    "title": "《渊海子平》",
+    "author": "传统署名徐大升",
+    "category": "子平命理",
+    "role": "月令提纲、日主为主、财官印食与基本格局判断参照",
+    "edition": "中国哲学书电子化计划所载电子版，需逐条核对版本",
+    "url": "https://ctext.org/wiki.pl?chapter=524726&if=gb&remap=gb",
+    "status": "needs-edition-review",
+    "rights_note": "规则仅保存摘要与出处，不复制现代整理本内容。"
+  },
+  {
+    "source_id": "sanming-tonghui",
+    "title": "《三命通会》",
+    "author": "万民英",
+    "category": "子平命理",
+    "role": "子平法源流、五行生克与命理术语的历史参照",
+    "edition": "中国哲学书电子化计划所载《钦定四库全书》相关页面",
+    "url": "https://ctext.org/wiki.pl?chapter=548506&if=gb&remap=gb",
+    "status": "needs-edition-review",
+    "rights_note": "不以单一古籍覆盖所有命理流派；同名术语必须标记流派和版本。"
+  },
+  {
+    "source_id": "mingli-tanyuan",
+    "title": "《命理探源》",
+    "author": "近代命理整理文本",
+    "category": "命理研究与整理",
+    "role": "用于对比《滴天髓》《子平真诠》《穷通宝鉴》的后世整理观点",
+    "edition": "中国哲学书电子化计划 OCR 文本，页面提示需对照影印本",
+    "url": "https://ctext.org/wiki.pl?chapter=827425&if=gb&remap=gb",
+    "status": "reference-only",
+    "rights_note": "仅作比较资料；OCR 文本不得未经校对进入高权重规则。"
+  },
+  {
+    "source_id": "daodejing",
+    "title": "《道德经》",
+    "author": "老子传统署名",
+    "category": "道家思想经典",
+    "role": "用于解释边界、无为与不确定性提示，不直接生成吉凶算法",
+    "edition": "中国哲学书电子化计划《道德经》页面及其版本入口",
+    "url": "https://ctext.org/dao-de-jing/zhs",
+    "status": "philosophical-reference",
+    "rights_note": "思想类经典与术数规则分层存储，禁止伪造为预测定律。"
+  },
+  {
+    "source_id": "zhuangzi",
+    "title": "《庄子》",
+    "author": "庄周传统署名及后学文本",
+    "category": "道家思想经典",
+    "role": "用于解释视角、边界和反宿命化表达，不直接生成吉凶算法",
+    "edition": "中国哲学书电子化计划《庄子》页面及多种影印底本入口",
+    "url": "https://ctext.org/zhuangzi/zhs",
+    "status": "philosophical-reference",
+    "rights_note": "思想类经典与术数规则分层存储，禁止将寓言直接当作命理规则。"
+  },
+  {
+    "source_id": "liezi",
+    "title": "《列子》",
+    "author": "列御寇传统署名，文本成书问题待考",
+    "category": "道家思想经典",
+    "role": "道家思想与命、时、变化观念的背景参照",
+    "edition": "中国哲学书电子化计划《列子》页面及《四部丛刊》底本入口",
+    "url": "https://ctext.org/liezi/zhs",
+    "status": "philosophical-reference",
+    "rights_note": "不直接转化为预测规则。"
+  },
+  {
+    "source_id": "wenzi",
+    "title": "《文子》/《通玄真经》",
+    "author": "传统署名辛钘，文本层累与真伪问题待考",
+    "category": "道家思想经典",
+    "role": "道家、阴阳家思想混合文本的版本辨析参照",
+    "edition": "中国哲学书电子化计划相关资源与四库/道藏影印入口",
+    "url": "https://ctext.org/dictionary.pl?char=文子&if=gb",
+    "status": "philosophical-reference",
+    "rights_note": "作为版本学提示，不直接生成算法权重。"
+  },
+  {
+    "source_id": "taixuanjing",
+    "title": "《太玄经》",
+    "author": "扬雄",
+    "category": "象数思想经典",
+    "role": "三元、九州、二十七部、八十一首等另一套数象体系的对照资料",
+    "edition": "中国哲学书电子化计划《四部丛刊初编》与四库本入口",
+    "url": "https://ctext.org/taixuanjing/zhs",
+    "status": "reference-only",
+    "rights_note": "与八卦和梅花易数分开建模，禁止跨体系直接套用。"
+  },
+  {
+    "source_id": "dunjia-yanyi",
+    "title": "《遁甲演义》（四库全书本）",
+    "author": "明·程道生",
+    "category": "奇门遁甲",
+    "role": "九宫、三奇六仪、八门九星、起局与用法的历史原典参照；不把异说直接合并成唯一算法",
+    "edition": "维基文库《四库全书》本；正式规则需与授权影印本逐条校勘",
+    "url": "https://zh.wikisource.org/zh-hans/遁甲演义_(四库全书本)",
+    "status": "needs-edition-review",
+    "rights_note": "只保存书目、章节和结构化摘要；网络转录不作为唯一生产底本。"
+  },
+  {
+    "source_id": "qimen-tongzong",
+    "title": "《奇门遁甲统宗》",
+    "author": "传统奇门遁甲编纂本",
+    "category": "奇门遁甲",
+    "role": "九宫、八门、九星、值符值使与加临方法的版本参照",
+    "edition": "维基文库古籍转录；需绑定授权版本、流派和校勘记录",
+    "url": "https://zh.wikisource.org/zh-hant/奇門遁甲統宗",
+    "status": "needs-edition-review",
+    "rights_note": "不批量复制转录全文；规则只保存来源指针和审计摘要。"
+  },
+  {
+    "source_id": "liuren-daquan",
+    "title": "《六壬大全》",
+    "author": "传统六壬辑本",
+    "category": "六壬与小六壬",
+    "role": "六壬体系、六宫口诀与术数史的校勘入口；不把大六壬直接等同于小六壬",
+    "edition": "维基文库古籍转录；小六壬六宫顺序仍需专门版本和人工案例复核",
+    "url": "https://zh.wikisource.org/zh/六壬大全",
+    "status": "needs-edition-review",
+    "rights_note": "来源用于谱系和版本核对，当前小六壬规则仍标记为透明基线。"
+  },
+  {
+    "source_id": "bushi-zhengzong",
+    "title": "《卜筮正宗》（河潞武子龄校本）",
+    "author": "王洪绪等传统卜筮编纂传统",
+    "category": "六爻",
+    "role": "六爻纳甲、六亲、世应、动变和用神体系的版本参照",
+    "edition": "维基文库校本；正式生产需固定底本并记录校勘差异",
+    "url": "https://zh.wikisource.org/zh-hans/卜筮正宗（河潞武子龄校本）",
+    "status": "needs-edition-review",
+    "rights_note": "仅保存来源元数据和结构化规则摘要，不直接复制现代整理本。"
+  },
+  {
+    "source_id": "zengshan-buyi",
+    "title": "《增删卜易》",
+    "author": "野鹤老人传统署名",
+    "category": "六爻",
+    "role": "六爻卦象、世应、动变、用神和案例表达的版本参照",
+    "edition": "维基文库古籍转录；需与授权影印本和人工案例逐条核验",
+    "url": "https://zh.wikisource.org/zh-hans/增删卜易",
+    "status": "needs-edition-review",
+    "rights_note": "只保存章节和规则摘要；不把网络转录直接视为唯一底本。"
+  }
+]

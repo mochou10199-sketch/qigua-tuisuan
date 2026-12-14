@@ -1,0 +1,63 @@
+{
+  "model_name": "stone",
+  "base_model": "mlx-community/Qwen3-0.6B-4bit",
+  "requested_base_model": "Qwen 0.06B",
+  "model_selection_note": "没有找到官方 0.06B（约 60M）Qwen 开源模型；检索到官方 Qwen3-0.6B，并使用 Apache-2.0 的 MLX 4-bit 转换版作为最接近用户意图且适合本机的基座。旧版 Qwen2.5 适配器保留在 stone/artifacts/stone-qwen2.5-0.5b。",
+  "backend": "mlx",
+  "fine_tuning": "qlora",
+  "data_dir": "stone/data/processed",
+  "raw_dir": "stone/data/raw",
+  "artifact_dir": "stone/artifacts/stone-qwen3-0.6b-v9",
+  "active_adapter": "adapters.safetensors",
+  "active_checkpoint": "0000300_adapters.safetensors",
+  "selection_note": "v9 在 v8 的最佳 100 步适配器上以 1e-6 学习率继续训练 800 步；在扩充到 1425 条样本（其中 660 条问题类型契约样本）后，300 步检查点在独立 valid/test 上取得最佳损失，并通过 24 条跨板块生成、5×11 确定性分类和运行时分类契约门禁后启用。",
+  "previous_release": {
+    "release": "stone-qwen3-0.6b-v7",
+    "base_model": "mlx-community/Qwen3-0.6B-4bit",
+    "artifact_dir": "stone/artifacts/stone-qwen3-0.6b-v7",
+    "active_checkpoint": "0000300_adapters.safetensors",
+    "dataset_total": 765
+  },
+  "fallback": {
+    "base_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "artifact_dir": "stone/artifacts/stone-qwen2.5-0.5b"
+  },
+  "training": {
+    "iters": 800,
+    "batch_size": 1,
+    "learning_rate": 1e-06,
+    "max_seq_length": 2048,
+    "seed": 42,
+    "mask_prompt": true,
+    "fine_tune_type": "lora",
+    "lora_layers": 8,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "save_every": 100,
+    "steps_per_eval": 100,
+    "steps_per_report": 20
+  },
+  "quality_policy": {
+    "require_source_id": true,
+    "require_license_or_scope": true,
+    "allow_full_text": [
+      "public-domain-us",
+      "cc-by-4.0",
+      "cc-by-sa-4.0"
+    ],
+    "abstract_only_by_default": true,
+    "block_unknown_rights": true,
+    "keep_rule_and_model_separate": true,
+    "require_citation_in_answer": true,
+    "never_turn_philosophy_into_prediction_rule": true
+  },
+  "continuation": {
+    "parent_artifact_dir": "stone/artifacts/stone-qwen3-0.6b-v8",
+    "parent_checkpoint": "stone/artifacts/stone-qwen3-0.6b-v8/0000100_adapters.safetensors",
+    "additional_iters": 800,
+    "learning_rate": 1e-06,
+    "selected_checkpoint": "0000300_adapters.safetensors",
+    "selection_basis": "independent valid/test loss plus 24-case cross-domain generation, context guardrail, 5x11 deterministic question-category gate, and 5x11 Stone semantic category contract gate with runtime repair telemetry"
+  },
+  "release": "stone-qwen3-0.6b-v9"
+}

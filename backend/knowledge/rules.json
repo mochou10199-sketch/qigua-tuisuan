@@ -1,0 +1,490 @@
+[
+  {
+    "rule_id": "bazi_month_command_v2",
+    "rule_name": "月令作为旺衰首要观察点",
+    "keywords": [
+      "月令优先",
+      "先看月令",
+      "季节旺衰"
+    ],
+    "domain": "bazi",
+    "school": "子平法",
+    "version": "bazi-ziping-0.2.0",
+    "version_description": "月令优先、藏干加权的透明子平法启发式（资料待逐条校勘）",
+    "conditions": [
+      {
+        "kind": "strength_method",
+        "value": "season_weighted_v0.2"
+      }
+    ],
+    "conclusion": "本版先观察月令，再结合透干、通根和生克泄耗判断日主状态；月令只是提纲，不单独决定旺衰或吉凶。",
+    "explanation": "规则来自《渊海子平》关于先观月令、专用日干为主的传统论述；本软件将其转成可解释的启发式，不冒充完整格局法。",
+    "weight": 4,
+    "source_id": "yuanhaiziping",
+    "source_title": "《渊海子平》·继善篇",
+    "source_author": "传统署名徐大升",
+    "source_chapter": "继善篇",
+    "source_url": "https://ctext.org/wiki.pl?chapter=524726&if=gb&remap=gb",
+    "source_status": "derived",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "bazi_hidden_stem_weighted_v2",
+    "rule_name": "藏干作为根气辅助",
+    "keywords": [
+      "藏干",
+      "根气",
+      "隐藏天干"
+    ],
+    "domain": "bazi",
+    "school": "子平法",
+    "version": "bazi-ziping-0.2.0",
+    "version_description": "月令优先、藏干加权的透明子平法启发式（资料待逐条校勘）",
+    "conditions": [
+      {
+        "kind": "strength_method",
+        "value": "season_weighted_v0.2"
+      }
+    ],
+    "conclusion": "本版将地支藏干作为根气辅助项展示，并与天干、地支本气分开计分，避免把简单五行数量直接当成旺衰定论。",
+    "explanation": "这是知识工程化后的透明加权方案，权重属于软件实现参数，必须通过人工案例继续校验。",
+    "weight": 3,
+    "source_id": "yuanhaiziping",
+    "source_title": "《渊海子平》及子平法相关版本",
+    "source_author": "传统子平法文献",
+    "source_chapter": "日主、月令与五行生克相关条目",
+    "source_url": "https://ctext.org/wiki.pl?chapter=524726&if=gb&remap=gb",
+    "source_status": "derived",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "bazi_branch_sanhui_v2",
+    "rule_name": "地支三会结构",
+    "keywords": [
+      "地支三会",
+      "三会"
+    ],
+    "domain": "bazi",
+    "school": "子平法",
+    "version": "bazi-ziping-0.2.0",
+    "version_description": "月令优先、藏干加权的透明子平法启发式（资料待逐条校勘）",
+    "conditions": [
+      {
+        "kind": "has_relation",
+        "relation": "三会"
+      }
+    ],
+    "conclusion": "地支出现三会结构，报告将其作为季节与方位气势的结构提示，并要求结合月令、透干和冲合再判断。",
+    "explanation": "软件只识别结构，不把三会自动解释成绝对吉凶。",
+    "weight": 2,
+    "source_id": "sanming-tonghui",
+    "source_title": "《三命通会》",
+    "source_author": "万民英",
+    "source_chapter": "五行生克与地支关系相关条目",
+    "source_url": "https://ctext.org/wiki.pl?chapter=548506&if=gb&remap=gb",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "bazi_branch_harm_v2",
+    "rule_name": "地支相害结构",
+    "keywords": [
+      "地支相害",
+      "相害"
+    ],
+    "domain": "bazi",
+    "school": "子平法",
+    "version": "bazi-ziping-0.2.0",
+    "version_description": "月令优先、藏干加权的透明子平法启发式（资料待逐条校勘）",
+    "conditions": [
+      {
+        "kind": "has_relation",
+        "relation": "害"
+      }
+    ],
+    "conclusion": "地支出现害，报告只提示隐性牵制、关系摩擦或结构不协，需要按宫位和具体问题复核。",
+    "explanation": "不把相害直接等同于灾祸，避免脱离整体命局作单条断语。",
+    "weight": 2,
+    "source_id": "sanming-tonghui",
+    "source_title": "《三命通会》",
+    "source_author": "万民英",
+    "source_chapter": "地支关系相关条目",
+    "source_url": "https://ctext.org/wiki.pl?chapter=548506&if=gb&remap=gb",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "meihua_time_number_method_v2",
+    "rule_name": "年月日时先天数起卦",
+    "keywords": [
+      "时间起卦",
+      "年月日时",
+      "先天数"
+    ],
+    "domain": "meihua",
+    "school": "梅花易数",
+    "version": "meihua-0.2.0",
+    "version_description": "补充卦象取象、动爻链和体用互变的梅花易数规则（文本待校勘）",
+    "conditions": [
+      {
+        "kind": "method",
+        "value": "time"
+      }
+    ],
+    "conclusion": "时间起卦保留农历年月日时数链：年月日取上卦，年月日加时取下卦，年月日時总数取动爻。",
+    "explanation": "该规则只描述起卦过程；卦象解释仍需结合本卦、动爻、变卦、体用和问题语境。",
+    "weight": 4,
+    "source_id": "meihua-yishu",
+    "source_title": "《梅花易数》·观梅数诀序",
+    "source_author": "传统署名邵雍",
+    "source_chapter": "观梅数诀序、八卦定阴阳次序",
+    "source_url": "https://zh.wikisource.org/zh-hans/梅花易數",
+    "source_status": "derived",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "meihua_body_use_lower_moving_v2",
+    "rule_name": "下卦动：上体下用",
+    "keywords": [
+      "下卦动",
+      "动爻落在下卦",
+      "初二三爻"
+    ],
+    "domain": "meihua",
+    "school": "梅花易数",
+    "version": "meihua-0.2.0",
+    "version_description": "补充卦象取象、动爻链和体用互变的梅花易数规则（文本待校勘）",
+    "conditions": [
+      {
+        "kind": "moving_zone",
+        "value": "下卦动"
+      }
+    ],
+    "conclusion": "动爻落在初、二、三爻时，本版按体用规则取上卦为体、下卦为用，并继续检查互卦与变卦。",
+    "explanation": "体用是判断层，不改变本卦的上下卦结构。",
+    "weight": 3,
+    "source_id": "meihua-yishu",
+    "source_title": "《梅花易数》·体用互变之诀",
+    "source_author": "传统署名邵雍",
+    "source_chapter": "体用互变之诀、体用生克之诀",
+    "source_url": "https://zh.wikisource.org/zh-hans/梅花易數/卷三",
+    "source_status": "derived",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "meihua_body_use_upper_moving_v2",
+    "rule_name": "上卦动：下体上用",
+    "keywords": [
+      "上卦动",
+      "动爻落在上卦",
+      "四五上爻"
+    ],
+    "domain": "meihua",
+    "school": "梅花易数",
+    "version": "meihua-0.2.0",
+    "version_description": "补充卦象取象、动爻链和体用互变的梅花易数规则（文本待校勘）",
+    "conditions": [
+      {
+        "kind": "moving_zone",
+        "value": "上卦动"
+      }
+    ],
+    "conclusion": "动爻落在四、五、上爻时，本版按体用规则取下卦为体、上卦为用，并继续检查互卦与变卦。",
+    "explanation": "体用是判断层，不改变本卦的上下卦结构。",
+    "weight": 3,
+    "source_id": "meihua-yishu",
+    "source_title": "《梅花易数》·体用互变之诀",
+    "source_author": "传统署名邵雍",
+    "source_chapter": "体用互变之诀、体用生克之诀",
+    "source_url": "https://zh.wikisource.org/zh-hans/梅花易數/卷三",
+    "source_status": "derived",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "meihua_trigram_taking_image_v2",
+    "rule_name": "八卦取象随卦输出",
+    "keywords": [
+      "八卦取象",
+      "说卦取象",
+      "卦象字段"
+    ],
+    "domain": "meihua",
+    "school": "梅花易数",
+    "version": "meihua-0.2.0",
+    "version_description": "补充卦象取象、动爻链和体用互变的梅花易数规则（文本待校勘）",
+    "conditions": [
+      {
+        "kind": "method",
+        "value": "time"
+      }
+    ],
+    "conclusion": "本版同时输出八卦的方位、卦德、家庭角色、身体与常用物象字段，供人工按问题语境取象，不自动把单一象义判为吉凶。",
+    "explanation": "取象字段整理自《说卦传》；同一卦可因问题和上下文而有多重象义。",
+    "weight": 2,
+    "source_id": "zhouyi-shuo-gua",
+    "source_title": "《说卦传》",
+    "source_author": "《周易》十翼传统文本",
+    "source_chapter": "说卦传",
+    "source_url": "https://ctext.org/book-of-changes/zhs",
+    "source_status": "derived",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "qimen_layout_v1",
+    "rule_name": "九宫排布",
+    "keywords": [
+      "九宫排布",
+      "九宫",
+      "局数",
+      "阴遁",
+      "阳遁"
+    ],
+    "domain": "qimen",
+    "school": "奇门遁甲",
+    "version": "qimen-0.1.0",
+    "version_description": "奇门九宫、局式与解释边界的透明基线（资料待逐条校勘）",
+    "conditions": [
+      {
+        "kind": "method",
+        "value": "time"
+      }
+    ],
+    "conclusion": "九宫是局式的结构组织层；本版按透明时间公式生成阴遁或阳遁和局数，再把宫位作为后续门、星、神字段的承载结构，不单凭宫名断吉凶。",
+    "explanation": "《遁甲演义》说明奇门以九宫为本，但不同流派在节气、局数和置闰上存在差异。本软件只把当前版本的计算过程展示出来。",
+    "weight": 4,
+    "source_id": "dunjia-yanyi",
+    "source_title": "《遁甲演义》（四库全书本）",
+    "source_author": "明·程道生",
+    "source_chapter": "提要及九宫、局式相关条目",
+    "source_url": "https://zh.wikisource.org/zh-hans/遁甲演义_(四库全书本)",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "qimen_focus_v1",
+    "rule_name": "值时宫与用门",
+    "keywords": [
+      "值时宫",
+      "用门",
+      "八门",
+      "九星",
+      "八神",
+      "重点宫"
+    ],
+    "domain": "qimen",
+    "school": "奇门遁甲",
+    "version": "qimen-0.1.0",
+    "version_description": "奇门九宫、局式与解释边界的透明基线（资料待逐条校勘）",
+    "conditions": [
+      {
+        "kind": "method",
+        "value": "time"
+      }
+    ],
+    "conclusion": "八门、九星和八神是同一局式中的并列字段，当前报告用重点宫展示它们的组合；正式用神、值符值使和加临规则需按选定流派复核，不能用单个字段作绝对判断。",
+    "explanation": "《奇门遁甲统宗》可作为值符值使与加临方法的版本参照；本版只做结构化展示，不宣称完成所有流派排局。",
+    "weight": 3,
+    "source_id": "qimen-tongzong",
+    "source_title": "《奇门遁甲统宗》",
+    "source_author": "传统奇门遁甲编纂传统",
+    "source_chapter": "九宫、八门、九星、值符值使及加临相关条目",
+    "source_url": "https://zh.wikisource.org/zh-hant/奇門遁甲統宗",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "qimen_boundary_v1",
+    "rule_name": "流派校勘边界",
+    "keywords": [
+      "流派校勘",
+      "完整排局",
+      "奇门边界",
+      "本地透明基线",
+      "透明基线",
+      "版本边界",
+      "正式排盘",
+      "待校勘"
+    ],
+    "domain": "qimen",
+    "school": "奇门遁甲",
+    "version": "qimen-0.1.0",
+    "version_description": "奇门九宫、局式与解释边界的透明基线（资料待逐条校勘）",
+    "conditions": [
+      {
+        "kind": "method",
+        "value": "time"
+      }
+    ],
+    "conclusion": "当前结果是可复现的结构化参考，不等同于已经完成流派定本、节气置闰、用神和案例校验的正式奇门排盘。",
+    "explanation": "来源状态和计算边界必须随结果展示，避免把不同奇门流派混成一个未经校勘的统一结论。",
+    "weight": 2,
+    "source_id": "dunjia-yanyi",
+    "source_title": "《遁甲演义》（四库全书本）",
+    "source_author": "明·程道生",
+    "source_chapter": "提要中的流派和托名辨析",
+    "source_url": "https://zh.wikisource.org/zh-hans/遁甲演义_(四库全书本)",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "xiaoliuren_steps_v1",
+    "rule_name": "三步落位",
+    "keywords": [
+      "三步落位",
+      "月份日期时辰",
+      "六宫顺数",
+      "小六壬取课"
+    ],
+    "domain": "liuren",
+    "school": "小六壬",
+    "version": "xiaoliuren-0.1.0",
+    "version_description": "小六壬六宫顺数和解释边界的透明基线（资料待专门校勘）",
+    "conditions": [],
+    "conclusion": "本版按月份、日期、时辰依次在六个课位顺数，最后一个时辰落位作为当前结果；时间法和三数字法都保留每一步的落点。",
+    "explanation": "六宫顺数在民间小六壬资料中有多种起点和归位说法，当前实现固定为可复现基线，正式使用需指定底本。",
+    "weight": 4,
+    "source_id": "liuren-daquan",
+    "source_title": "《六壬大全》",
+    "source_author": "传统六壬辑本",
+    "source_chapter": "六壬体系与六宫口诀相关条目（小六壬专门版本待核）",
+    "source_url": "https://zh.wikisource.org/zh/六壬大全",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "xiaoliuren_position_v1",
+    "rule_name": "六位象义",
+    "keywords": [
+      "大安",
+      "留连",
+      "速喜",
+      "赤口",
+      "小吉",
+      "空亡",
+      "六位象义"
+    ],
+    "domain": "liuren",
+    "school": "小六壬",
+    "version": "xiaoliuren-0.1.0",
+    "version_description": "小六壬六宫顺数和解释边界的透明基线（资料待专门校勘）",
+    "conditions": [],
+    "conclusion": "六个课位只作为趋势和行动提示：大安偏稳定、留连偏反复、速喜偏快速消息、赤口偏沟通摩擦、小吉偏小幅帮助、空亡偏信息不足；不能单凭一个课位保证现实结果。",
+    "explanation": "当前解释保留六位的常见象义并降低断言强度，不把民间口诀直接当作科学因果结论。",
+    "weight": 3,
+    "source_id": "liuren-daquan",
+    "source_title": "《六壬大全》",
+    "source_author": "传统六壬辑本",
+    "source_chapter": "六宫名目和口诀相关条目（小六壬专门版本待核）",
+    "source_url": "https://zh.wikisource.org/zh/六壬大全",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "xiaoliuren_boundary_v1",
+    "rule_name": "解释边界",
+    "keywords": [
+      "小六壬边界",
+      "不能保证",
+      "趋势参考",
+      "待专门校勘"
+    ],
+    "domain": "liuren",
+    "school": "小六壬",
+    "version": "xiaoliuren-0.1.0",
+    "version_description": "小六壬六宫顺数和解释边界的透明基线（资料待专门校勘）",
+    "conditions": [],
+    "conclusion": "小六壬结果用于整理问题、行动顺序和信息缺口，不能替代事实核验、医疗法律意见、投资研究或现实决策。",
+    "explanation": "来源只支持传统方法的历史和结构描述，无法支持对现实未来的确定性保证。",
+    "weight": 2,
+    "source_id": "liuren-daquan",
+    "source_title": "《六壬大全》",
+    "source_author": "传统六壬辑本",
+    "source_chapter": "六壬体系史与方法边界",
+    "source_url": "https://zh.wikisource.org/zh/六壬大全",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "liuyao_lines_v1",
+    "rule_name": "六爻取值",
+    "keywords": [
+      "六爻取值",
+      "老阴",
+      "少阳",
+      "少阴",
+      "老阳",
+      "动爻"
+    ],
+    "domain": "liuyao",
+    "school": "六爻",
+    "version": "liuyao-0.1.0",
+    "version_description": "六爻本变互卦与动爻链路的透明基线（纳甲体系待补）",
+    "conditions": [],
+    "conclusion": "6、7、8、9分别表示老阴、少阳、少阴、老阳，其中6和9标记为动爻；本版先把取值和动变链路说清楚，再决定是否进入更完整的纳甲解释。",
+    "explanation": "《卜筮正宗》可作为六爻纳甲、六亲和世应体系的版本参照；当前实现只启用四值和动爻结构。",
+    "weight": 4,
+    "source_id": "bushi-zhengzong",
+    "source_title": "《卜筮正宗》（河潞武子龄校本）",
+    "source_author": "王洪绪等传统卜筮编纂传统",
+    "source_chapter": "六爻、动变、纳甲相关条目",
+    "source_url": "https://zh.wikisource.org/zh-hans/卜筮正宗（河潞武子龄校本）",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "liuyao_variants_v1",
+    "rule_name": "本变互卦",
+    "keywords": [
+      "本变互卦",
+      "本卦",
+      "变卦",
+      "互卦",
+      "卦象变化"
+    ],
+    "domain": "liuyao",
+    "school": "六爻",
+    "version": "liuyao-0.1.0",
+    "version_description": "六爻本变互卦与动爻链路的透明基线（纳甲体系待补）",
+    "conditions": [],
+    "conclusion": "本卦记录起始结构，变卦记录动爻翻变后的结构，互卦作为中间取象参考；三者用于组织报告，不单凭卦名保证吉凶。",
+    "explanation": "《增删卜易》包含卦象、世应、动变和案例表达，可作版本参照；完整六爻判断仍需纳甲、六亲、世应和问题用神。",
+    "weight": 3,
+    "source_id": "zengshan-buyi",
+    "source_title": "《增删卜易》",
+    "source_author": "野鹤老人传统署名",
+    "source_chapter": "卦象图、世应、动变及用神相关条目",
+    "source_url": "https://zh.wikisource.org/zh-hans/增删卜易",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  },
+  {
+    "rule_id": "liuyao_boundary_v1",
+    "rule_name": "排盘边界",
+    "keywords": [
+      "六爻排盘边界",
+      "纳甲",
+      "六亲",
+      "世应",
+      "完整流派排盘",
+      "没有纳甲",
+      "还没有纳甲",
+      "没有六亲",
+      "没有世应"
+    ],
+    "domain": "liuyao",
+    "school": "六爻",
+    "version": "liuyao-0.1.0",
+    "version_description": "六爻本变互卦与动爻链路的透明基线（纳甲体系待补）",
+    "conditions": [],
+    "conclusion": "当前版本展示本卦、变卦、互卦和动爻链路，尚未启用完整纳甲、六亲、世应、六神和用神判断；生产规则必须在固定底本后重新评估。",
+    "explanation": "六爻不同流派对纳甲、世应和用神的取法存在版本差异，不能把未实现字段当成已经计算完成。",
+    "weight": 2,
+    "source_id": "zengshan-buyi",
+    "source_title": "《增删卜易》",
+    "source_author": "野鹤老人传统署名",
+    "source_chapter": "世应、用神、动变和案例总论",
+    "source_url": "https://zh.wikisource.org/zh-hans/增删卜易",
+    "source_status": "needs-edition-review",
+    "status": "enabled"
+  }
+]

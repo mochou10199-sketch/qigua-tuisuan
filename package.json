@@ -1,0 +1,32 @@
+{
+  "name": "qigua-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地化八字排盘与梅花易数起卦软件",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"sh backend/run_server.sh\"",
+    "dev:web": "vite",
+    "dev:api": "sh backend/run_server.sh",
+    "desktop": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && electron electron/main.cjs\"",
+    "build": "vite build",
+    "train:rules": "python3 backend/knowledge_training.py --write",
+    "stone:collect": "python3 stone/collect_sources.py",
+    "stone:dataset": "python3 stone/build_dataset.py",
+    "stone:verify": "python3 stone/verify_dataset.py",
+    "stone:release-check": "python3 stone/release_gate.py",
+    "stone:train": "python3 stone/train_mlx.py",
+    "stone:evaluate": "python3 stone/evaluate.py",
+    "test:backend": "python3 -m unittest discover -s backend/tests -p 'test_*.py'",
+    "test": "npm run test:backend"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "concurrently": "latest",
+    "electron": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest",
+    "wait-on": "latest"
+  }
+}

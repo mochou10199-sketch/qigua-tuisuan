@@ -1,0 +1,337 @@
+{
+  "pack_id": "local-knowledge-pack-0.2.0",
+  "generated_at": "2026-10-20T17:03:39+00:00",
+  "training": {
+    "mode": "deterministic_rule_compilation",
+    "statistical_training": false,
+    "reason": "当前输入没有带人工核验结果的案例标签，系统只做规则编译、来源校验和正向回放。",
+    "source_count": 17,
+    "knowledge_rule_count": 17,
+    "executable_rule_count": 17,
+    "validated_rule_count": 17,
+    "error_count": 0,
+    "warning_count": 11,
+    "errors": [],
+    "warnings": [
+      "bazi_branch_sanhui_v2: 来源仍需底本校勘或人工审核",
+      "bazi_branch_harm_v2: 来源仍需底本校勘或人工审核",
+      "qimen_layout_v1: 来源仍需底本校勘或人工审核",
+      "qimen_focus_v1: 来源仍需底本校勘或人工审核",
+      "qimen_boundary_v1: 来源仍需底本校勘或人工审核",
+      "xiaoliuren_steps_v1: 来源仍需底本校勘或人工审核",
+      "xiaoliuren_position_v1: 来源仍需底本校勘或人工审核",
+      "xiaoliuren_boundary_v1: 来源仍需底本校勘或人工审核",
+      "liuyao_lines_v1: 来源仍需底本校勘或人工审核",
+      "liuyao_variants_v1: 来源仍需底本校勘或人工审核",
+      "liuyao_boundary_v1: 来源仍需底本校勘或人工审核"
+    ],
+    "checks": [
+      {
+        "rule_id": "bazi_month_command_v2",
+        "source_id": "yuanhaiziping",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "bazi_hidden_stem_weighted_v2",
+        "source_id": "yuanhaiziping",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "bazi_branch_sanhui_v2",
+        "source_id": "sanming-tonghui",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "bazi_branch_harm_v2",
+        "source_id": "sanming-tonghui",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "meihua_time_number_method_v2",
+        "source_id": "meihua-yishu",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "meihua_body_use_lower_moving_v2",
+        "source_id": "meihua-yishu",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "meihua_body_use_upper_moving_v2",
+        "source_id": "meihua-yishu",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "meihua_trigram_taking_image_v2",
+        "source_id": "zhouyi-shuo-gua",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "qimen_layout_v1",
+        "source_id": "dunjia-yanyi",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "qimen_focus_v1",
+        "source_id": "qimen-tongzong",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "qimen_boundary_v1",
+        "source_id": "dunjia-yanyi",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "xiaoliuren_steps_v1",
+        "source_id": "liuren-daquan",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "xiaoliuren_position_v1",
+        "source_id": "liuren-daquan",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "xiaoliuren_boundary_v1",
+        "source_id": "liuren-daquan",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "liuyao_lines_v1",
+        "source_id": "bushi-zhengzong",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "liuyao_variants_v1",
+        "source_id": "zengshan-buyi",
+        "replay": "pass",
+        "status": "enabled"
+      },
+      {
+        "rule_id": "liuyao_boundary_v1",
+        "source_id": "zengshan-buyi",
+        "replay": "pass",
+        "status": "enabled"
+      }
+    ]
+  },
+  "inputs": {
+    "sources": {
+      "path": "backend/knowledge/sources.json",
+      "sha256": "42abdde6e48eb166dca5f8a635383553ba2fe1f37bd61843132ca4e8d4b95db9"
+    },
+    "rules": {
+      "path": "backend/knowledge/rules.json",
+      "sha256": "b20cebec72da0ae08413b3d5ea8128ab1f956566e3c61591201fbcebac170ab9"
+    }
+  },
+  "compiled_rules": [
+    {
+      "rule_id": "bazi_month_command_v2",
+      "version": "bazi-ziping-0.2.0",
+      "domain": "bazi",
+      "source_id": "yuanhaiziping",
+      "conditions": [
+        {
+          "kind": "strength_method",
+          "value": "season_weighted_v0.2"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "bazi_hidden_stem_weighted_v2",
+      "version": "bazi-ziping-0.2.0",
+      "domain": "bazi",
+      "source_id": "yuanhaiziping",
+      "conditions": [
+        {
+          "kind": "strength_method",
+          "value": "season_weighted_v0.2"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "bazi_branch_sanhui_v2",
+      "version": "bazi-ziping-0.2.0",
+      "domain": "bazi",
+      "source_id": "sanming-tonghui",
+      "conditions": [
+        {
+          "kind": "has_relation",
+          "relation": "三会"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "bazi_branch_harm_v2",
+      "version": "bazi-ziping-0.2.0",
+      "domain": "bazi",
+      "source_id": "sanming-tonghui",
+      "conditions": [
+        {
+          "kind": "has_relation",
+          "relation": "害"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "meihua_time_number_method_v2",
+      "version": "meihua-0.2.0",
+      "domain": "meihua",
+      "source_id": "meihua-yishu",
+      "conditions": [
+        {
+          "kind": "method",
+          "value": "time"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "meihua_body_use_lower_moving_v2",
+      "version": "meihua-0.2.0",
+      "domain": "meihua",
+      "source_id": "meihua-yishu",
+      "conditions": [
+        {
+          "kind": "moving_zone",
+          "value": "下卦动"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "meihua_body_use_upper_moving_v2",
+      "version": "meihua-0.2.0",
+      "domain": "meihua",
+      "source_id": "meihua-yishu",
+      "conditions": [
+        {
+          "kind": "moving_zone",
+          "value": "上卦动"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "meihua_trigram_taking_image_v2",
+      "version": "meihua-0.2.0",
+      "domain": "meihua",
+      "source_id": "zhouyi-shuo-gua",
+      "conditions": [
+        {
+          "kind": "method",
+          "value": "time"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "qimen_layout_v1",
+      "version": "qimen-0.1.0",
+      "domain": "qimen",
+      "source_id": "dunjia-yanyi",
+      "conditions": [
+        {
+          "kind": "method",
+          "value": "time"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "qimen_focus_v1",
+      "version": "qimen-0.1.0",
+      "domain": "qimen",
+      "source_id": "qimen-tongzong",
+      "conditions": [
+        {
+          "kind": "method",
+          "value": "time"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "qimen_boundary_v1",
+      "version": "qimen-0.1.0",
+      "domain": "qimen",
+      "source_id": "dunjia-yanyi",
+      "conditions": [
+        {
+          "kind": "method",
+          "value": "time"
+        }
+      ],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "xiaoliuren_steps_v1",
+      "version": "xiaoliuren-0.1.0",
+      "domain": "liuren",
+      "source_id": "liuren-daquan",
+      "conditions": [],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "xiaoliuren_position_v1",
+      "version": "xiaoliuren-0.1.0",
+      "domain": "liuren",
+      "source_id": "liuren-daquan",
+      "conditions": [],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "xiaoliuren_boundary_v1",
+      "version": "xiaoliuren-0.1.0",
+      "domain": "liuren",
+      "source_id": "liuren-daquan",
+      "conditions": [],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "liuyao_lines_v1",
+      "version": "liuyao-0.1.0",
+      "domain": "liuyao",
+      "source_id": "bushi-zhengzong",
+      "conditions": [],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "liuyao_variants_v1",
+      "version": "liuyao-0.1.0",
+      "domain": "liuyao",
+      "source_id": "zengshan-buyi",
+      "conditions": [],
+      "replay": "pass"
+    },
+    {
+      "rule_id": "liuyao_boundary_v1",
+      "version": "liuyao-0.1.0",
+      "domain": "liuyao",
+      "source_id": "zengshan-buyi",
+      "conditions": [],
+      "replay": "pass"
+    }
+  ],
+  "promotion_policy": "只有来源绑定、条件受支持且回放通过的规则才能进入候选；生产启用仍需人工案例复核。"
+}

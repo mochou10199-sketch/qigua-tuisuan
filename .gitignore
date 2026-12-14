@@ -1,0 +1,12 @@
+node_modules/
+dist/
+backend/data/
+backend/vendor/
+__pycache__/
+*.pyc
+.DS_Store
+.stone-venv/
+deploy/qigua.env
+stone/data/raw/
+stone/data/processed/
+stone/artifacts/

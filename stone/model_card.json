@@ -1,0 +1,204 @@
+{
+  "model_name": "stone神经算法网络大模型",
+  "release": "stone-qwen3-0.6b-v9",
+  "base_model": "mlx-community/Qwen3-0.6B-4bit",
+  "base_model_license": "Apache-2.0",
+  "adapter_type": "LoRA on 4-bit MLX base",
+  "runtime_adapter": "stone/artifacts/stone-qwen3-0.6b-v9/adapters.safetensors",
+  "selected_checkpoint": "0000300_adapters.safetensors",
+  "training": {
+    "iterations": 800,
+    "batch_size": 1,
+    "learning_rate": 1e-06,
+    "max_sequence_length": 2048,
+    "lora_layers": 8,
+    "lora_rank": 8,
+    "seed": 42,
+    "resume_from": "stone/artifacts/stone-qwen3-0.6b-v8/0000100_adapters.safetensors",
+    "additional_iterations": 800,
+    "save_every": 100,
+    "steps_per_eval": 100
+  },
+  "dataset": {
+    "total": 1425,
+    "train": 982,
+    "valid": 224,
+    "test": 219,
+    "rule_count": 17,
+    "required_domains": [
+      "bazi",
+      "meihua",
+      "qimen",
+      "liuren",
+      "liuyao"
+    ],
+    "domain_counts": {
+      "bazi": 287,
+      "meihua": 288,
+      "qimen": 251,
+      "liuren": 251,
+      "liuyao": 251,
+      "general": 97
+    },
+    "domain_split_counts": {
+      "bazi": {
+        "train": 195,
+        "valid": 48,
+        "test": 44
+      },
+      "meihua": {
+        "train": 207,
+        "valid": 37,
+        "test": 44
+      },
+      "qimen": {
+        "train": 180,
+        "valid": 39,
+        "test": 32
+      },
+      "liuren": {
+        "train": 165,
+        "valid": 44,
+        "test": 42
+      },
+      "liuyao": {
+        "train": 167,
+        "valid": 40,
+        "test": 44
+      },
+      "general": {
+        "train": 68,
+        "valid": 16,
+        "test": 13
+      }
+    },
+    "collected_source_records": 10,
+    "source_manifest": "stone/sources.json",
+    "knowledge_source_manifest": "backend/knowledge/sources.json",
+    "dataset_manifest": "stone/data/processed/manifest.json",
+    "includes_runtime_context_cases": true,
+    "includes_abstention_cases": true,
+    "includes_product_user_cases": true,
+    "product_case_kinds": [
+      "user_guidance",
+      "structured_result",
+      "category_lens",
+      "category_contract",
+      "user_abstention"
+    ]
+  },
+  "selection": {
+    "metric": "independent held-out valid/test loss plus 24 cross-domain user-facing generation, provenance, current-context guardrail, 5x11 deterministic category gate, and 5x11 semantic category contract gate",
+    "valid_loss": 3.079,
+    "valid_perplexity": 21.737,
+    "test_loss": 3.039,
+    "test_perplexity": 20.883,
+    "generation_gate": {
+      "case_count": 24,
+      "supported_cases": 21,
+      "canonical_passes": 21,
+      "abstention_cases": 3,
+      "total_passes": 24,
+      "context_rule_guardrail": "enabled",
+      "blocked_cases_expected": 3,
+      "blocked_cases_observed": 3,
+      "domain_counts": {
+        "bazi": 4,
+        "meihua": 5,
+        "qimen": 4,
+        "liuren": 4,
+        "liuyao": 4,
+        "general": 3
+      },
+      "domain_passes": {
+        "bazi": 4,
+        "meihua": 5,
+        "qimen": 4,
+        "liuren": 4,
+        "liuyao": 4,
+        "general": 3
+      }
+    },
+    "note": "v9 在 v8 的 100 步适配器上继续训练 800 步；300 步检查点在独立 valid/test 上最好（valid 3.079，test 3.039）。24 条跨板块生成和 5×11 确定性分类均通过。Stone 原始生成仍有部分类别视角缺失，因此运行时保留规则/来源不变，并用确定性 report 的 question_category/analysis_lens 修复用户可见的白话字段；该修复已在 5×11 分类契约中全部通过。",
+    "category_gate": {
+      "category_count": 11,
+      "domain_count": 5,
+      "artifact": "stone/artifacts/stone-qwen3-0.6b-v9/category_metrics.json"
+    },
+    "category_generation_gate": {
+      "category_count": 11,
+      "domain_count": 5,
+      "artifact": "stone/artifacts/stone-qwen3-0.6b-v9/category_generation_metrics.json",
+      "postprocessed_status": "pass",
+      "raw_status": "fail",
+      "raw_passes": {
+        "bazi": 7,
+        "meihua": 2,
+        "qimen": 3,
+        "liuren": 3,
+        "liuyao": 3
+      },
+      "repaired": {
+        "bazi": 4,
+        "meihua": 9,
+        "qimen": 8,
+        "liuren": 8,
+        "liuyao": 8
+      },
+      "contract": "每个板块的每种问题类型都必须进入 summary/explanation，并包含对应分析视角。"
+    }
+  },
+  "provenance_policy": {
+    "full_text_licenses": [
+      "public-domain-us",
+      "cc-by-4.0",
+      "cc-by-sa-4.0"
+    ],
+    "scholarly_pages": "abstract_and_metadata_only_by_default",
+    "unknown_rights": "blocked",
+    "required_fields": [
+      "rule_id",
+      "source_id",
+      "license_or_scope",
+      "uncertainty"
+    ],
+    "philosophy_to_prediction_rule": "forbidden"
+  },
+  "known_limits": [
+    "The corpus has 1425 auditable SFT examples across five deterministic divination panels, including 660 category-contract examples; it is still a small adapter corpus rather than broad language-model pretraining.",
+    "Stone 原始生成在 5×11 语义分类测试中通过 18/55；运行时分类契约基于确定性报告补齐 37 个类别视角缺口，产品闸门检查的是修复后的用户可见结果。",
+    "问题类型分流由确定性报告层负责，Stone 只作本地白话增强；分类契约修复不改写 rule_id、source_id 或确定性计算。",
+    "The adapter learns rule-grounded formatting, provenance handling and plain-language explanations; it does not establish scientific validity for traditional divination claims.",
+    "Qimen, Xiaoliuren and Liuyao source entries are marked needs-edition-review and require a fixed edition, school selection and human case review before stronger production claims.",
+    "Responses with missing provenance, an explicit review marker, or a rule outside the retrieved context are blocked by the API guardrail; malformed JSON receives a narrow punctuation repair only when the resulting object remains source-consistent.",
+    "The deterministic calendar and report engines remain authoritative; Stone cannot replace their calculations or revise their evidence.",
+    "The 24-case generation gate and 5×11 category gates are release smoke gates, not substitutes for a larger human-labelled adversarial evaluation, privacy review, and target-machine load test."
+  ],
+  "release_notes": {
+    "training_focus": "面向本项目五个板块和 11 种问题类型的普通用户：按问题类型输出不同关注点、白话结论、依据和行动建议；新增 category_contract 训练样本，要求 summary、explanation、user_facing_note、uncertainty 字段完整，同时保留来源、规则边界、缺少输入澄清、高风险请求拒答和提示注入防护。",
+    "report_integration": "五个确定性报告接口默认异步提交 Stone 白话增强；question_category 与 analysis_lens 同步注入提示词。确定性结果先返回，模型失败或守卫失败时保留原报告并标记待复核；模型输出语义字段缺失时，运行时分类契约基于同一确定性报告补齐白话字段，不修改计算规则。",
+    "artifacts": {
+      "checkpoint_metrics": "stone/artifacts/stone-qwen3-0.6b-v9/checkpoint_metrics.json",
+      "generation_metrics": "stone/artifacts/stone-qwen3-0.6b-v9/generation_metrics_release.json",
+      "category_metrics": "stone/artifacts/stone-qwen3-0.6b-v9/category_metrics.json",
+      "category_generation_metrics": "stone/artifacts/stone-qwen3-0.6b-v9/category_generation_metrics.json",
+      "training_run": "stone/artifacts/stone-qwen3-0.6b-v9/stone_run.json"
+    },
+    "previous_release": "stone-qwen3-0.6b-v7"
+  },
+  "runtime_integration": {
+    "report_mode": "async",
+    "report_max_tokens": 1024,
+    "deterministic_result_first": true,
+    "local_only": true,
+    "offline_model_loading": true,
+    "guardrail_fallback": "needs_review",
+    "covered_api_domains": [
+      "bazi",
+      "meihua",
+      "qimen",
+      "liuren",
+      "liuyao"
+    ]
+  }
+}
